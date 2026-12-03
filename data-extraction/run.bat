@@ -1,1 +1,1 @@
-node emoji-test.js
+node emoji-test.cjs

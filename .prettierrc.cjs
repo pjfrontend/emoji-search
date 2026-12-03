@@ -1,4 +1,4 @@
-// .prettierrc.js
+// .prettierrc.cjs
 
 module.exports = {
   semi: true,

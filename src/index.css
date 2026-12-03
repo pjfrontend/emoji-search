@@ -1,12 +1,9 @@
 body {
     background-color: white;
-    font-family: 'NotoColorEmoji', sans-serif;
+    /* System fonts only: they render emoji natively on iOS/macOS/Windows/Android/Linux */
+    font-family: sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji',
+        'Android Emoji', 'EmojiSymbols';
     color: black;
-}
-
-@font-face {
-    font-family: 'NotoColorEmoji';
-    src: url(./fonts/NotoColorEmoji-Regular.ttf);
 }
 
 fieldset {
