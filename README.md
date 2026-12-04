@@ -2,6 +2,12 @@
 
 A lightweight, browser-based emoji search tool built with TypeScript, React and Vite. It allows users to explore emojis by group, subgroup, and Unicode version, search by keyword, and copy emojis to the clipboard.
 
+## Features
+
+* Keyword search at the top of every page (ranked: exact > prefix > partial matches, multiple words must all match). Press `/` to focus it; the query lives in the URL (`#/?q=cat`) so Back works.
+* Browse by version, group and keyword; tap an emoji to see details and copy it.
+* Light/dark mode follows your system.
+
 ## 🔍 Features
 
 * Browse emojis by group, subgroup, and Unicode version

@@ -1,32 +1,28 @@
 import React from 'react';
-import {useNavigate} from 'react-router-dom';
+import {Link} from 'react-router-dom';
 import {useEmojiData} from '../hooks/useEmojiData';
+import {prettify} from '../utils';
 import './components.css';
 
 export function SelectGroup() {
   const {groups} = useEmojiData();
-  const navigate = useNavigate();
   return (
-    <fieldset className="select-group">
-      <legend>Groups</legend>
-      {Object.keys(groups).map((g) => (
-        <fieldset key={g} className="select-subgroup">
-          <legend>{g}</legend>
-          {groups[g].map((s) => (
-            <button
-              key={s}
-              type="button"
-              className="subgroup-btn mini-btn"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate(`/group/${s}`);
-              }}
-            >
-              {s}
-            </button>
-          ))}
-        </fieldset>
-      ))}
-    </fieldset>
+    <section className="card">
+      <h2 className="card-title">Groups</h2>
+      <div className="group-grid">
+        {Object.keys(groups).map((g) => (
+          <div key={g} className="group-card">
+            <h3 className="group-title">{g}</h3>
+            <div className="chips">
+              {groups[g].map((s) => (
+                <Link key={s} to={`/group/${s}`} className="chip">
+                  {prettify(s)}
+                </Link>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }

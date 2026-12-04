@@ -1,83 +1,86 @@
-import React from 'react';
-import {useNavigate, useParams} from 'react-router-dom';
+import React, {useState} from 'react';
+import {Link, useParams} from 'react-router-dom';
 import {useEmojiData} from '../hooks/useEmojiData';
 import {useScrollToTop} from '../hooks/useScrollToTop';
-import './pages.css';
 import {BackButton} from '../components/BackButton';
+import {NothingToDisplay} from '../components/NothingToDisplay';
+import {copyText, prettify} from '../utils';
+import './pages.css';
 
 export function EmojiPage() {
   const {emoji} = useParams();
   useScrollToTop(emoji);
   const {emojis} = useEmojiData();
-  const navigate = useNavigate();
+  const [copied, setCopied] = useState(false);
   const emojiObj = emojis[emoji || ''];
+
+  if (!emojiObj) {
+    return (
+      <div>
+        <NothingToDisplay />
+        <BackButton />
+      </div>
+    );
+  }
+
+  const copy = async () => {
+    if (await copyText(emojiObj.emoji)) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    }
+  };
+
   return (
     <div key={emoji}>
-      <div className="emoji-page">
+      <div className="emoji-page card">
         <div className="emoji-focus-container">
-          <a
-            href="."
-            onClick={(e) => {
-              e.preventDefault();
-              navigator.clipboard.writeText(emojiObj.emoji);
-            }}
-            className="emoji-focus"
-          >
+          <button type="button" className="emoji-focus" onClick={copy} aria-label="Copy emoji">
             {emojiObj.emoji}
-          </a>
-          <div className="sans-serif">(Click on Emoji to copy it to the clipboard)</div>
+          </button>
+          <button
+            type="button"
+            className={`btn btn-primary${copied ? ' is-copied' : ''}`}
+            onClick={copy}
+          >
+            {copied ? '✓ Copied!' : 'Copy to clipboard'}
+          </button>
         </div>
-        <div className="sans-serif">
-          <div>Code: {emojiObj.code}</div>
-          <div>Group: {emojiObj.group}</div>
+        <dl className="details">
           <div>
-            Subgroup:{' '}
-            <a
-              href="."
-              onClick={(e) => {
-                e.preventDefault();
-                navigate(`/group/${emojiObj.subgroup}`);
-              }}
-              className="no-decoration"
-            >
-              {emojiObj.subgroup}
-            </a>
+            <dt>Code</dt>
+            <dd>U+{emojiObj.code}</dd>
           </div>
           <div>
-            Since version:{' '}
-            <a
-              href="."
-              onClick={(e) => {
-                e.preventDefault();
-                navigate(`/version/${emojiObj.since}`);
-              }}
-              className="no-decoration"
-            >
-              {emojiObj.since}
-            </a>
+            <dt>Group</dt>
+            <dd>{emojiObj.group}</dd>
           </div>
           <div>
-            Keywords:{' '}
-            {emojiObj.keywords.map((x) => {
-              return (
-                <>
-                  <a
-                    key={x}
-                    href="."
-                    onClick={(e) => {
-                      e.preventDefault();
-                      navigate(`/keyword/${x}`);
-                    }}
-                    className="no-decoration"
-                  >
-                    {x}
-                  </a>
-                  <span>,</span>
-                </>
-              );
-            })}
+            <dt>Subgroup</dt>
+            <dd>
+              <Link to={`/group/${emojiObj.subgroup}`} className="chip">
+                {prettify(emojiObj.subgroup)}
+              </Link>
+            </dd>
           </div>
-        </div>
+          <div>
+            <dt>Since version</dt>
+            <dd>
+              <Link to={`/version/${emojiObj.since}`} className="chip">
+                {emojiObj.since}
+              </Link>
+            </dd>
+          </div>
+          <div className="details-wide">
+            <dt>Keywords</dt>
+            <dd className="chips chips-small">
+              {emojiObj.keywords.map((x) => (
+                <Link key={x} to={`/keyword/${x}`} className="chip">
+                  {x}
+                </Link>
+              ))}
+            </dd>
+          </div>
+        </dl>
       </div>
       <BackButton />
     </div>

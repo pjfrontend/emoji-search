@@ -1,22 +1,13 @@
 import React from 'react';
-import {useNavigate} from 'react-router-dom';
+import {Link} from 'react-router-dom';
 import {useEmojiData} from '../hooks/useEmojiData';
 
 export function EmojiButton({emoji}: {emoji: string}) {
-  const navigate = useNavigate();
   const {emojis} = useEmojiData();
-  const emojiObj = emojis[emoji || ''];
+  const label = emojis[emoji]?.keywords.join(' ');
   return (
-    <a
-      href="."
-      onClick={(e) => {
-        e.preventDefault();
-        navigate(`/emoji/${emoji}`);
-      }}
-      className="emoji-btn"
-      title={emojiObj.keywords.join(' ')}
-    >
+    <Link to={`/emoji/${emoji}`} className="emoji-btn" title={label} aria-label={label}>
       {emoji}
-    </a>
+    </Link>
   );
 }

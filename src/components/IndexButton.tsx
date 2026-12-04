@@ -4,7 +4,7 @@ import './components.css';
 
 export function IndexButton() {
   return (
-    <Link to="/" className="index-btn">
+    <Link to="/" className="btn btn-primary">
       Back to Index
     </Link>
   );

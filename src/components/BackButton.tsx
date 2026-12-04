@@ -5,8 +5,8 @@ import './components.css';
 export function BackButton() {
   const navigate = useNavigate();
   return (
-    <button type="button" className="back-btn" onClick={() => navigate(-1)}>
-      Back
+    <button type="button" className="btn btn-ghost" onClick={() => navigate(-1)}>
+      ← Back
     </button>
   );
 }

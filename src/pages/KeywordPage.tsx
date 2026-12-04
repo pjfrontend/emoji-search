@@ -4,24 +4,28 @@ import {useEmojiData} from '../hooks/useEmojiData';
 import {EmojiButton} from '../components/EmojiButton';
 import {useScrollToTop} from '../hooks/useScrollToTop';
 import {NothingToDisplay} from '../components/NothingToDisplay';
-import './pages.css';
 import {IndexButton} from '../components/IndexButton';
+import {prettify} from '../utils';
+import './pages.css';
 
 export function KeywordPage() {
   const {keyword} = useParams();
   useScrollToTop(keyword);
   const {reverseLookup} = useEmojiData();
   const safeList = reverseLookup.keywords[keyword || ''];
-
   return (
-    <div key={JSON.stringify(safeList)}>
-      <h1>{`Keyword: ${keyword}`}</h1>
-      <div className="emoji-container">
-        {safeList?.map((e) => {
-          return <EmojiButton key={e} emoji={e} />;
-        })}
-        {!safeList && <NothingToDisplay />}
+    <div key={keyword}>
+      <div className="page-head">
+        <p className="eyebrow">Keyword</p>
+        <h1>{prettify(keyword || '')}</h1>
+        {safeList && <span className="count">{safeList.length} emojis</span>}
       </div>
+      <div className="emoji-container">
+        {safeList?.map((e) => (
+          <EmojiButton key={e} emoji={e} />
+        ))}
+      </div>
+      {!safeList && <NothingToDisplay />}
       <IndexButton />
     </div>
   );
