@@ -77,3 +77,44 @@ Contributions are welcome! Feel free to fork the repository and submit pull requ
 ## 📄 License
 
 This project is open-source and available under the [MIT License](LICENSE).
+
+## How emoji are drawn
+
+Some devices can't draw some emoji. Windows has no country-flag glyphs, so 🇦🇬 shows as the letters "AG",
+and England/Scotland/Wales show as a plain black flag. Older systems show boxes for newer emoji.
+
+`<Emoji>` (`src/components/Emoji.tsx`) makes sure that never reaches the screen:
+
+1. **Native** – if the device really draws it (`src/emojiSupport.ts` checks via `<canvas>`, per emoji, cached).
+2. **Image** – otherwise a [Twemoji](https://github.com/jdecked/twemoji) SVG, trying each CDN in
+   `src/emojiImage.ts` in turn. To self-host, copy the SVGs to `public/emoji/` and list `./emoji/` first.
+3. **Badge** – if no image loads (offline, blocked), a readable label: `AG`, `GB-ENG`, or the emoji's name.
+
+If canvas is unavailable the detector answers "not supported", so images are used rather than trusting a glyph.
+Limitation: a lone pre-Unicode-11 emoji that the emoji font lacks but a text font covers shows as that
+monochrome glyph.
+
+## Tests
+
+```bash
+pnpm install
+pnpm test            # run once
+pnpm test:watch
+pnpm test:coverage   # fails below 100% statements / branches / functions / lines
+pnpm typecheck:test
+```
+
+Tests live in `/test` and mirror `/src`. `test/emoji-rendering.test.tsx` renders every emoji on simulated
+devices (draws everything, no flags, older OS, no emoji font, no canvas) and asserts nothing is ever shown
+as a broken glyph. The simulated device is `test/helpers/fakeEmojiEngine.ts`.
+
+## Search performance
+
+Scoring all emoji takes a few ms; what costs is rebuilding hundreds of tiles. So:
+
+- `SearchBar` shows typed text instantly and updates the URL once typing pauses (`SEARCH_DEBOUNCE_MS`, 150 ms).
+  Enter, Escape and the clear button act immediately.
+- `SearchResults` renders with `useDeferredValue`; the previous results stay (dimmed) until the new ones are ready.
+- `EmojiButton` and `Emoji` are `memo`ised, so tiles present in both old and new results don't re-render.
+- `warmEmojiSupport` (called from `src/index.tsx`) checks every emoji in idle time, so the first search for an emoji
+  doesn't pay for the device check.

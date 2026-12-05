@@ -21,6 +21,9 @@
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue',
     Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Android Emoji';
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Keep in sync with EMOJI_FONT_STACK in src/emojiSupport.ts (a test enforces it) */
+  --emoji-font: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Twemoji Mozilla',
+    sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {

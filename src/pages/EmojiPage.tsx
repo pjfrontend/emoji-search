@@ -4,6 +4,7 @@ import {useEmojiData} from '../hooks/useEmojiData';
 import {useScrollToTop} from '../hooks/useScrollToTop';
 import {BackButton} from '../components/BackButton';
 import {NothingToDisplay} from '../components/NothingToDisplay';
+import {Emoji} from '../components/Emoji';
 import {copyText, prettify} from '../utils';
 import './pages.css';
 
@@ -35,7 +36,7 @@ export function EmojiPage() {
       <div className="emoji-page card">
         <div className="emoji-focus-container">
           <button type="button" className="emoji-focus" onClick={copy} aria-label="Copy emoji">
-            {emojiObj.emoji}
+            <Emoji emoji={emojiObj.emoji} />
           </button>
           <button
             type="button"

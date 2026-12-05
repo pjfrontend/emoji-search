@@ -2,6 +2,8 @@ import React from 'react';
 import {HashRouter, Route, Routes} from 'react-router-dom';
 import {createRoot} from 'react-dom/client';
 import './index.css';
+import data from './data/emoji.json';
+import {warmEmojiSupport} from './emojiSupport';
 import {Header} from './components/Header';
 import {IndexPage} from './pages/IndexPage';
 import {GroupPage} from './pages/GroupPage';
@@ -25,3 +27,6 @@ root.render(
     </main>
   </HashRouter>
 );
+
+// Once the page is up, work out in idle time which emoji this device can draw.
+warmEmojiSupport(Object.values(data.emojis));
